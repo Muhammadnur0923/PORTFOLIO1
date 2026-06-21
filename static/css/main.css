@@ -1,0 +1,1074 @@
+/**
+* Template Name: iPortfolio
+* Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
+* Updated: Jun 29 2024 with Bootstrap v5.3.3
+* Author: BootstrapMade.com
+* License: https://bootstrapmade.com/license/
+*
+* Redesign pass: editorial "studio ledger" palette — cool grey canvas,
+* navy ink panels and a single steel-blue accent, paired with a
+* Fraunces / Inter / Space Mono type system.
+*/
+
+/*--------------------------------------------------------------
+# Font & Color Variables
+--------------------------------------------------------------*/
+/* Fonts */
+:root {
+  --default-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --heading-font: "Fraunces", Georgia, "Times New Roman", serif;
+  --nav-font: "Space Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* Global Colors — a cool grey canvas with a quiet blue undertone,
+   one steel-blue accent used deliberately (not flooded everywhere). */
+:root {
+  --background-color: #EDF1F5; /* cool grey canvas, faint blue undertone */
+  --default-color: #262A30;    /* body text, cool near-black */
+  --heading-color: #11141A;    /* headings */
+  --accent-color: #335C8C;     /* steel blue — the one accent */
+  --accent-color-deep: #21426A; /* pressed / hover state of the accent */
+  --surface-color: #FFFFFF;    /* card surfaces on light canvas */
+  --contrast-color: #FFFFFF;
+}
+
+/* Nav Menu Colors */
+:root {
+  --nav-color: #8C95A3;
+  --nav-hover-color: #FFFFFF;
+  --nav-mobile-background-color: #0F1722;
+  --nav-dropdown-background-color: #0F1722;
+  --nav-dropdown-color: #8C95A3;
+  --nav-dropdown-hover-color: #FFFFFF;
+}
+
+/* Color Presets */
+.light-background {
+  --background-color: #F5F7FA;
+  --surface-color: #FFFFFF;
+}
+
+.dark-background {
+  --background-color: #0F1722;  /* navy ink, not warm black */
+  --default-color: #D7DEE6;
+  --heading-color: #FFFFFF;
+  --surface-color: #18222F;
+  --contrast-color: #FFFFFF;
+}
+
+/*--------------------------------------------------------------
+# Day / Night Theme
+# Default tokens above = day mode. Toggled by adding
+# data-theme="dark" on <html>, set/persisted by theme-toggle.js.
+# A prefers-color-scheme fallback covers users with JS disabled.
+# Night mode leans into full dark blue, not a neutral black.
+--------------------------------------------------------------*/
+html[data-theme="dark"] {
+  --background-color: #0A111C;   /* canvas becomes deep navy */
+  --default-color: #C7D1DC;
+  --heading-color: #F4F7FB;
+  --accent-color: #5C8FCB;       /* brightened blue reads better on dark */
+  --accent-color-deep: #7DA8DC;  /* hover state brightens further, not darkens */
+  --surface-color: #111B29;
+  --contrast-color: #0A111C;     /* ink-navy text reads better on bright blue */
+}
+
+html[data-theme="dark"] .light-background {
+  --background-color: #101A28;   /* one step up from canvas, for section rhythm */
+  --surface-color: #16212F;
+}
+
+html[data-theme="dark"] .dark-background {
+  --background-color: #060A12;   /* sidebar/hero sink a touch deeper still */
+  --surface-color: #0D1520;
+}
+
+/* No-JS fallback: honor the OS preference until the toggle runs */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --background-color: #0A111C;
+    --default-color: #C7D1DC;
+    --heading-color: #F4F7FB;
+    --accent-color: #5C8FCB;
+    --accent-color-deep: #7DA8DC;
+    --surface-color: #111B29;
+    --contrast-color: #0A111C;
+  }
+
+  html:not([data-theme]) .light-background {
+    --background-color: #101A28;
+    --surface-color: #16212F;
+  }
+
+  html:not([data-theme]) .dark-background {
+    --background-color: #060A12;
+    --surface-color: #0D1520;
+  }
+}
+
+/* Smooth scroll */
+:root {
+  scroll-behavior: smooth;
+}
+
+/* Cross-fade major surfaces when the theme switches */
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .header,
+  section,
+  .section,
+  .footer {
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+}
+
+/*--------------------------------------------------------------
+# General Styling & Shared Classes
+--------------------------------------------------------------*/
+body {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  font-family: var(--default-font);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: var(--accent-color-deep);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--heading-color);
+  font-family: var(--heading-font);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* small mono "eyebrow" utility — used for labels, tags, dates */
+.eyebrow {
+  font-family: var(--nav-font);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+/* PHP Email Form Messages
+------------------------------*/
+.php-email-form .error-message {
+  display: none;
+  background: #df1529;
+  color: #ffffff;
+  text-align: left;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.php-email-form .sent-message {
+  display: none;
+  color: #ffffff;
+  background: #1F7A5C;
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.php-email-form .loading {
+  display: none;
+  background: var(--surface-color);
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 24px;
+  border-radius: 8px;
+}
+
+.php-email-form .loading:before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  margin: 0 10px -6px 0;
+  border: 3px solid var(--accent-color);
+  border-top-color: var(--surface-color);
+  animation: php-email-form-loading 1s linear infinite;
+}
+
+@keyframes php-email-form-loading {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Header
+--------------------------------------------------------------*/
+.header {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  padding: 0 20px;
+  width: 300px;
+  transition: all ease-in-out 0.3s;
+  overflow-y: auto;
+  z-index: 997;
+  border-right: 1px solid color-mix(in srgb, var(--accent-color), transparent 75%);
+}
+
+.header .profile-img {
+  position: relative;
+  width: 120px;
+  margin: 30px auto 18px auto;
+}
+
+.header .profile-img::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--accent-color);
+  border-radius: 14px;
+  z-index: 0;
+}
+
+.header .profile-img img {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 14px;
+  z-index: 1;
+  border: none;
+}
+
+.header .logo {
+  line-height: 1;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.header .logo img {
+  max-height: 32px;
+  margin-right: 8px;
+}
+
+.header .logo h1 {
+  font-size: 25px;
+  margin: 0;
+  font-weight: 600;
+  font-family: var(--heading-font);
+  color: var(--heading-color);
+}
+
+.header .social-links {
+  margin: 4px 0 26px 0;
+  text-align: center;
+}
+
+.header .social-links a {
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 75%);
+  color: var(--default-color);
+  margin: 0 3px;
+  border-radius: 50%;
+  text-align: center;
+  width: 38px;
+  height: 38px;
+  transition: 0.3s;
+}
+
+.header .social-links a:hover {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 1200px) {
+
+  .header~main,
+  .header~#footer {
+    margin-left: 300px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .header {
+    left: -100%;
+  }
+}
+
+.header.header-show {
+  left: 0;
+}
+
+.header .header-toggle {
+  color: var(--contrast-color);
+  background-color: var(--accent-color);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 9999;
+  transition: background-color 0.3s;
+}
+
+.header .header-toggle:hover {
+  color: var(--contrast-color);
+  background-color: var(--accent-color-deep);
+}
+
+/*--------------------------------------------------------------
+# Day / Night Toggle Button
+--------------------------------------------------------------*/
+.theme-toggle {
+  color: var(--contrast-color);
+  background-color: var(--accent-color);
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 9999;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.theme-toggle:hover {
+  background-color: var(--accent-color-deep);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+.theme-toggle i {
+  line-height: 0;
+  pointer-events: none;
+}
+
+.theme-toggle .theme-icon-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .theme-icon-light {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .theme-icon-dark {
+  display: block;
+}
+
+@media (max-width: 1199px) {
+  .theme-toggle {
+    left: auto;
+    right: 65px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Navigation Menu
+--------------------------------------------------------------*/
+.navmenu {
+  padding: 0;
+  z-index: 9997;
+  border-top: 1px solid color-mix(in srgb, var(--accent-color), transparent 80%);
+  padding-top: 8px;
+}
+
+.navmenu ul {
+  list-style: none;
+  padding: 0 0 20px 0;
+  margin: 0;
+}
+
+.navmenu a,
+.navmenu a:focus {
+  color: var(--nav-color);
+  padding: 13px 12px;
+  font-family: var(--nav-font);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: 0.25s;
+  width: 100%;
+  border-left: 2px solid transparent;
+}
+
+.navmenu a .navicon,
+.navmenu a:focus .navicon {
+  font-size: 16px;
+  margin-right: 12px;
+  color: color-mix(in srgb, var(--nav-color), transparent 20%);
+  transition: 0.25s;
+}
+
+.navmenu a:hover,
+.navmenu .active,
+.navmenu .active:focus {
+  color: var(--nav-hover-color);
+  border-left-color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 94%);
+}
+
+.navmenu a:hover .navicon,
+.navmenu .active .navicon,
+.navmenu .active:focus .navicon {
+  color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Global Footer
+--------------------------------------------------------------*/
+.footer {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  font-size: 13px;
+  padding: 36px 0;
+  position: relative;
+  border-top: 1px solid color-mix(in srgb, var(--accent-color), transparent 85%);
+}
+
+.footer .copyright p {
+  margin-bottom: 0;
+  font-family: var(--nav-font);
+  letter-spacing: 0.02em;
+}
+
+.footer .copyright .sitename {
+  color: var(--accent-color);
+  font-family: var(--nav-font);
+}
+
+.footer .credits {
+  margin-top: 6px;
+  font-size: 12px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/*--------------------------------------------------------------
+# Preloader
+--------------------------------------------------------------*/
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  overflow: hidden;
+  background: var(--background-color);
+  transition: all 0.6s ease-out;
+}
+
+#preloader:before {
+  content: "";
+  position: fixed;
+  top: calc(50% - 30px);
+  left: calc(50% - 30px);
+  border: 3px solid color-mix(in srgb, var(--accent-color), transparent 80%);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: animate-preloader 1s linear infinite;
+}
+
+@keyframes animate-preloader {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/*--------------------------------------------------------------
+# Scroll Top Button
+--------------------------------------------------------------*/
+.scroll-top {
+  position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  right: 15px;
+  bottom: -15px;
+  z-index: 99999;
+  background-color: var(--accent-color);
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  transition: all 0.4s;
+}
+
+.scroll-top i {
+  font-size: 22px;
+  color: var(--contrast-color);
+  line-height: 0;
+}
+
+.scroll-top:hover {
+  background-color: var(--accent-color-deep);
+  color: var(--contrast-color);
+}
+
+.scroll-top.active {
+  visibility: visible;
+  opacity: 1;
+  bottom: 15px;
+}
+
+/*--------------------------------------------------------------
+# Disable aos animation delay on mobile devices
+--------------------------------------------------------------*/
+@media screen and (max-width: 768px) {
+  [data-aos-delay] {
+    transition-delay: 0 !important;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Sections
+--------------------------------------------------------------*/
+section,
+.section {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  padding: 70px 0;
+  overflow: clip;
+}
+
+/*--------------------------------------------------------------
+# Global Section Titles
+--------------------------------------------------------------*/
+.section-title {
+  padding-bottom: 50px;
+  position: relative;
+}
+
+.section-title h2 {
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--nav-font);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 14px;
+  padding-bottom: 0;
+}
+
+.section-title h2:after {
+  content: none;
+}
+
+.section-title p {
+  margin-bottom: 0;
+  font-family: var(--default-font);
+  font-size: 17px;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--default-color), transparent 10%);
+  line-height: 1.7;
+  max-width: 640px;
+}
+
+/*--------------------------------------------------------------
+# Hero Section
+--------------------------------------------------------------*/
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  padding: 80px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  filter: grayscale(35%);
+}
+
+.hero:before {
+  content: "";
+  background: linear-gradient(180deg, color-mix(in srgb, var(--background-color), transparent 8%) 0%, color-mix(in srgb, var(--background-color), transparent 35%) 100%);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 3;
+}
+
+.hero h2 {
+  margin: 0;
+  font-size: 68px;
+  font-weight: 600;
+  font-family: var(--heading-font);
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  margin: 10px 0 0 0;
+  font-size: 22px;
+  font-family: var(--nav-font);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--default-color), transparent 10%);
+}
+
+.hero p span {
+  letter-spacing: 0.06em;
+  color: var(--accent-color);
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 36px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+}
+
+/*--------------------------------------------------------------
+# About Section
+--------------------------------------------------------------*/
+.about .content h2 {
+  font-weight: 600;
+  font-size: 26px;
+  margin-bottom: 14px;
+}
+
+.about .content img {
+  border-radius: 14px;
+}
+
+.about .content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about .content ul li {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+.about .content ul strong {
+  margin-right: 10px;
+  font-family: var(--nav-font);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  font-weight: 400;
+}
+
+.about .content ul i {
+  display: none;
+}
+
+/*--------------------------------------------------------------
+# Skills Section
+--------------------------------------------------------------*/
+.skills .progress {
+  height: 60px;
+  display: block;
+  background: none;
+  border-radius: 0;
+}
+
+.skills .progress .skill {
+  color: var(--heading-color);
+  padding: 0;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  display: block;
+  font-weight: 500;
+  font-family: var(--nav-font);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.skills .progress .skill .val {
+  float: right;
+  font-style: normal;
+  color: var(--accent-color);
+}
+
+.skills .progress-bar-wrap {
+  background: color-mix(in srgb, var(--default-color), transparent 92%);
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.skills .progress-bar {
+  width: 1px;
+  height: 6px;
+  transition: 0.9s;
+  background-color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Resume Section
+--------------------------------------------------------------*/
+.resume .resume-title {
+  color: var(--heading-color);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--nav-font);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-color);
+  margin-top: 10px;
+  margin-bottom: 26px;
+}
+
+.resume .resume-item {
+  padding: 0 0 28px 26px;
+  margin-top: -2px;
+  border-left: 2px solid color-mix(in srgb, var(--accent-color), transparent 70%);
+  position: relative;
+}
+
+.resume .resume-item h5 {
+  font-family: var(--nav-font);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
+  display: inline-block;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  border-radius: 20px;
+}
+
+.resume .resume-item:last-child {
+  padding-bottom: 0;
+}
+
+.resume .resume-item::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  left: -7px;
+  top: 4px;
+  background: var(--accent-color);
+  border: 3px solid var(--background-color);
+}
+
+/*--------------------------------------------------------------
+# Portfolio Section
+--------------------------------------------------------------*/
+.portfolio .portfolio-filters {
+  padding: 0;
+  margin: 0 auto 30px auto;
+  list-style: none;
+  text-align: center;
+}
+
+.portfolio .portfolio-filters li {
+  cursor: pointer;
+  display: inline-block;
+  padding: 8px 18px;
+  font-family: var(--nav-font);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  margin: 0 4px 10px 4px;
+  line-height: 1;
+  text-transform: uppercase;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
+  border-radius: 30px;
+  transition: all 0.3s ease-in-out;
+}
+
+.portfolio .portfolio-filters li:hover,
+.portfolio .portfolio-filters li.filter-active {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.portfolio .portfolio-filters li:first-child {
+  margin-left: 0;
+}
+
+.portfolio .portfolio-filters li:last-child {
+  margin-right: 0;
+}
+
+@media (max-width: 575px) {
+  .portfolio .portfolio-filters li {
+    font-size: 11px;
+    margin: 0 4px 8px 4px;
+  }
+}
+
+.portfolio .portfolio-content {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.portfolio .portfolio-content img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  transition: 0.4s;
+}
+
+.portfolio .portfolio-content .portfolio-info {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transition: all ease-in-out 0.3s;
+  background: linear-gradient(180deg, color-mix(in srgb, #0F1722, transparent 15%) 0%, color-mix(in srgb, #0F1722, transparent 35%) 100%);
+  padding: 18px;
+}
+
+.portfolio .portfolio-content .portfolio-info h4 {
+  font-size: 12px;
+  padding: 0;
+  font-weight: 400;
+  font-family: var(--nav-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  display: inline-block;
+  background-color: transparent;
+}
+
+.portfolio .portfolio-content .portfolio-info p {
+  position: absolute;
+  bottom: 18px;
+  text-align: left;
+  display: inline-block;
+  left: 18px;
+  right: 18px;
+  font-family: var(--heading-font);
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.portfolio .portfolio-content .portfolio-info .preview-link,
+.portfolio .portfolio-content .portfolio-info .details-link {
+  position: absolute;
+  left: calc(50% - 40px);
+  font-size: 22px;
+  top: calc(50% - 14px);
+  color: #fff;
+  transition: 0.3s;
+  line-height: 1.2;
+}
+
+.portfolio .portfolio-content .portfolio-info .preview-link:hover,
+.portfolio .portfolio-content .portfolio-info .details-link:hover {
+  color: var(--accent-color);
+}
+
+.portfolio .portfolio-content .portfolio-info .details-link {
+  left: 50%;
+  font-size: 28px;
+  line-height: 0;
+}
+
+.portfolio .portfolio-content:hover .portfolio-info {
+  opacity: 1;
+}
+
+.portfolio .portfolio-content:hover img {
+  transform: scale(1.06);
+}
+
+/*--------------------------------------------------------------
+# Contact Section
+--------------------------------------------------------------*/
+.contact .info-wrap {
+  background-color: var(--surface-color);
+  box-shadow: 0 10px 30px rgba(21, 19, 14, 0.06);
+  border-radius: 14px;
+  padding: 34px;
+}
+
+@media (max-width: 575px) {
+  .contact .info-wrap {
+    padding: 22px;
+  }
+}
+
+.contact .info-item {
+  margin-bottom: 32px;
+}
+
+.contact .info-item i {
+  font-size: 18px;
+  color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 90%);
+  width: 42px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  transition: all 0.3s ease-in-out;
+  margin-right: 15px;
+}
+
+.contact .info-item h3 {
+  padding: 0;
+  font-size: 12px;
+  font-family: var(--nav-font);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.contact .info-item p {
+  padding: 0;
+  margin-bottom: 0;
+  font-size: 15px;
+}
+
+.contact .info-item:hover i {
+  background: var(--accent-color);
+  color: var(--contrast-color);
+}
+
+.contact .info-wrap iframe {
+  border-radius: 10px;
+}
+
+.contact .php-email-form {
+  background-color: var(--surface-color);
+  height: 100%;
+  padding: 34px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(21, 19, 14, 0.06);
+}
+
+@media (max-width: 575px) {
+  .contact .php-email-form {
+    padding: 22px;
+  }
+}
+
+.contact .php-email-form label {
+  font-family: var(--nav-font);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+.contact .php-email-form input[type=text],
+.contact .php-email-form input[type=email],
+.contact .php-email-form textarea {
+  font-size: 14px;
+  font-family: var(--default-font);
+  padding: 11px 15px;
+  box-shadow: none;
+  border-radius: 8px;
+  color: var(--default-color);
+  background-color: var(--surface-color);
+  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
+}
+
+.contact .php-email-form input[type=text]:focus,
+.contact .php-email-form input[type=email]:focus,
+.contact .php-email-form textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color), transparent 85%);
+}
+
+.contact .php-email-form input[type=text]::placeholder,
+.contact .php-email-form input[type=email]::placeholder,
+.contact .php-email-form textarea::placeholder {
+  color: color-mix(in srgb, var(--default-color), transparent 70%);
+}
+
+.contact .php-email-form button[type=submit] {
+  color: var(--contrast-color);
+  font-family: var(--nav-font);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--accent-color);
+  border: 0;
+  padding: 12px 32px;
+  transition: 0.3s;
+  border-radius: 8px;
+}
+
+.contact .php-email-form button[type=submit]:hover {
+  background: var(--accent-color-deep);
+}
